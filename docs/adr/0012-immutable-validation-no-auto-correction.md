@@ -1,0 +1,9 @@
+# ADR-0012: Validation never mutates source data; qualified/censored values are preserved verbatim
+
+**Decision**: Every validator in `services/api/app/validation/` is a pure function: it reads a DataFrame or file bytes and returns `Finding` objects, never writing back to the source. Qualified/censored assay values (e.g. `<0.01`, `BDL`, `ND`) are detected and reported (`QUALIFIED_ASSAY_VALUE`) with the *original text* preserved in `value_reference` -- never parsed into a number (a naive implementation might read `<0.01` as `0.01` or `0`, silently fabricating a detection limit as a real value). Re-validating a dataset creates a new `validation_runs` row; past runs and their `validation_results` are never overwritten or deleted (no UPDATE/DELETE policy exists for either table beyond the one narrow `validation_runs` status-transition UPDATE — see `0005_validation_foundation.sql`).
+
+**Context**: Sprint 2 Part 2 directive §1, §7, §15, §16 all converge on the same principle: GeoNerva must never silently "fix" scientific source data, and validation history must stay traceable for Project Memory later. This is covered by an explicit test (`test_qualified_value_preserved_not_converted` in `services/api/tests/test_validation_engine.py`) rather than left as an unverified claim.
+
+**Alternatives**: Auto-normalizing values (converting `<0.01` to a numeric detection-limit representation, guessing a CRS when absent, filling nulls) — explicitly rejected by the directive; would be scientifically dishonest without geologist/chemist review, and is deferred to a future *controlled* normalization workflow (directive §16), not built here.
+
+**Consequences**: The UI and any future consumer of `validation_results` must handle qualified values as text, not assume every assay cell is a clean float. This is intentional friction — better an explicit `QUALIFIED_ASSAY_VALUE` finding than a quietly wrong number feeding a later geological interpretation.

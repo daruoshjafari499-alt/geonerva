@@ -1,0 +1,9 @@
+# ADR-0011: Generic validation engine with pluggable domain validators, not one engine per domain
+
+**Decision**: One validation engine (`services/api/app/validation/engine.py`) runs a fixed pipeline -- file -> structural -> data quality -> non-authoritative classification -> domain validators (assay/coordinate/drillhole) -- rather than a separate engine per scientific domain. Domain validators are plain functions taking a DataFrame and returning `Finding` objects; adding a new domain (geophysics, remote sensing, etc. later) means adding one more function and one more `if possible_type == "..."` branch, not a new engine.
+
+**Context**: Sprint 2 Part 2 directive §2 explicitly asks for this shape ("do NOT create a separate validation engine for every scientific domain... generic framework with domain-specific validators plugged in").
+
+**Alternatives**: A class-based plugin registry (`engine.register(AssayValidator())`) was considered — rejected for now as unnecessary ceremony at 3 domain validators; revisit if/when the number of domains grows enough that the current `if/elif` chain in `engine.py` becomes unwieldy (a real, not hypothetical, threshold — worth another ADR when it happens).
+
+**Consequences**: Every finding a validator can produce must be pre-registered in `rules.py` (`RULES` dict) — `make_finding()` raises `KeyError` on an unregistered `rule_code`, so a typo or an undocumented finding fails loudly in tests rather than silently shipping an unexplained code to the UI. Classification (`domain/detection.py`) is deliberately non-authoritative: `POSSIBLE_ASSAY_DATASET`/`POSSIBLE_DRILLHOLE_DATASET` findings are always phrased as suggestions (directive §6), and no domain validator runs unless its classification matched — a dataset with unrelated columns never gets assay-specific findings it has no basis for.
