@@ -3,6 +3,8 @@
 
 **Status: IMPLEMENTED LOCALLY — RUNTIME DATABASE VERIFICATION PENDING**
 
+**Repository status:** This is the Data Ingestion milestone report. Its historical test count is retained below for traceability; the consolidated Sprint 1–5 regression later reached **301/301 PASS** and the repository was subsequently committed and pushed to the official GeoNerva `main` branch. No Supabase change was made.
+
 بخش Dataset & Data Ingestion با استفاده از موتورهای موجود Sprintهای قبلی تکمیل شد. مسیر اصلی اکنون چنین است:
 
 ```text
@@ -106,14 +108,14 @@ POST /api/v1/projects/{project_id}/datasets/{dataset_id}/materialize
 
 ## تست‌های اجراشده
 
-### Full Python Regression
+### Full Python Regression at this milestone
 
 ```text
 Ran 281 tests in 0.042s
 OK
 ```
 
-**281/281 PASS**
+**281/281 PASS at the Data Ingestion milestone.** The latest consolidated regression after Section 6 is **301/301 PASS**; this later result supersedes the milestone count for current repository status.
 
 این عدد شامل Regression قبلی، Canonical Materialization، Validation، Mapping، Review، تست‌های Dataset Ingestion و تست ایمنی Storage Filename است.
 
@@ -187,4 +189,4 @@ Dataset & Data Ingestion از نظر اتصال محلی UI، API، Validation،
 IMPLEMENTED LOCALLY — RUNTIME DATABASE VERIFICATION PENDING
 ```
 
-هیچ تغییر خارج از Sandbox انجام نشده است: Supabase، GitHub، Branch، Commit، Push، PR، Merge و Deploy همگی بدون تغییر باقی مانده‌اند.
+هیچ تغییر Supabase، Migration، Schema، Data، PR، Merge یا Deploy انجام نشده است. وضعیت تاریخی این گزارش درباره Git مربوط به زمان تهیه آن است؛ پس از آن Commit تثبیت Sprint 1–5 و یک Commit جداگانه مستندات روی `main` ثبت و Push شده‌اند. بنابراین این گزارش نباید به‌عنوان ادعای «بدون Commit/Push» برای وضعیت فعلی Repository خوانده شود.

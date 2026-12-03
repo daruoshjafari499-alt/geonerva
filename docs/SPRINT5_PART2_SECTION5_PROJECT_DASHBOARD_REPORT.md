@@ -4,6 +4,8 @@
 
 **IMPLEMENTED LOCALLY / TESTED LOCALLY — RUNTIME DATABASE VERIFICATION PENDING**
 
+**Repository status:** This report describes the local implementation milestone. The consolidated Sprint 1–5 snapshot was subsequently committed and pushed to the official GeoNerva repository on `main`. No Supabase change was made.
+
 Dashboard در مسیر `/projects/:projectId` ساخته شد. تمام داده‌های نمایش‌داده‌شده از APIهای موجود و project-scoped خوانده می‌شوند. هیچ Migration، تغییر Supabase، Commit، Push، Branch، PR، Merge یا Deploy انجام نشده است.
 
 ## فایل‌های ایجاد یا اصلاح‌شده
@@ -62,7 +64,7 @@ Process Test count، QA/QC classification جزئی، Method Comparability تفص
 
 1. **Input Snapshot Hash** در مسیر Execute توسط Backend محاسبه می‌شود. Hash ارسالی قبلی Request فقط Legacy/advisory است و authority نیست.
 2. **Parameters Hash** توسط Backend و از دیکشنری Parameters واقعی محاسبه می‌شود. Frontend دیگر این Hash را ارسال نمی‌کند.
-3. Canonicalization با JSON استاندارد انجام می‌شود: `ensure_ascii=False`، `sort_keys=True`، `separators=(',', ':')` و `default=str` برای مقادیر قابل تبدیل. سپس SHA-256 روی UTF-8 bytes اعمال می‌شود.
+3. Canonicalization در نسخه نهایی Section 6 با serializer صریح و versioned انجام می‌شود: `CANONICAL_JSON_VERSION = "2.0.0"`. برای scientific hashing هیچ `default=str` یا fallback ضمنی وجود ندارد؛ Decimal، finite Float، Date، timezone-aware DateTime، null، boolean و typeهای unsupported سیاست صریح دارند. سپس SHA-256 روی UTF-8 bytes اعمال می‌شود.
 4. Input Snapshot شامل `schema_version` و تمام Records واقعی است. Records بر اساس کلید پایدار شامل analyte، method context، unit، comparability group، result status، value_raw و canonical JSON مرتب می‌شوند.
 5. بنابراین `value_raw`، qualified/censored status، `value_numeric`، unit، method context، source identifiers و provenance در Hash باقی می‌مانند، مشروط به آن‌که در Record ورودی موجود باشند. هیچ field علمی حذف یا به صفر تبدیل نمی‌شود.
 6. `null` با `0` یکی نیست؛ precision و نوع مقدار در canonical JSON حفظ می‌شود؛ ordering رکوردها deterministic است؛ timestamp فقط زمانی وارد Hash می‌شود که واقعاً در Record یا Parameters وجود داشته باشد و Hash مربوط به runtime timestamp به‌صورت خودکار اضافه نمی‌شود.
@@ -76,7 +78,7 @@ Process Test count، QA/QC classification جزئی، Method Comparability تفص
 ## تست‌ها
 
 - Focused Section 5/Hash + Phase C + Phase D + Runner: **19/19 PASS**
-- Full Python Regression: **295/295 PASS**
+- Full Python Regression در این milestone: **295/295 PASS**؛ آخرین regression تجمیعی پس از Section 6: **301/301 PASS**.
 - Backend compile/import و route registration: **PASS**؛ 64 route ثبت شد.
 - TypeScript: **PASS**
 - Next.js production build: **PASS**؛ مسیرهای `/projects/[projectId]` و `/projects/[projectId]/scientific-analysis` در Build تولید شدند.
@@ -87,3 +89,5 @@ Process Test count، QA/QC classification جزئی، Method Comparability تفص
 ## محدودیت‌ها و Blockerهای Section 6
 
 Runtime PostgreSQL/Supabase، RLS، وجود جدول‌ها، داده واقعی و رفتار live API هنوز Verify نشده است. Persistence علمی همچنان چند Insert مستقل دارد و Transaction اتمیک نیست. Dashboard به محدودیت expose شدن برخی اطلاعات در API Laboratory و Target وابسته است. این محدودیت‌ها مانع اعلام Production Ready هستند، اما مانع ادامه توسعه محلی Section 6 نیستند؛ پیش از Runtime Verification، Section 6 باید همین مرزها را حفظ کند.
+
+**Current consolidated validation:** Section 6 added **21/21 PASS** focused tests and the final Python regression is **301/301 PASS**. See [`SPRINT5_PART2_SECTION6_INTEGRATION_VALIDATION_REPORT.md`](SPRINT5_PART2_SECTION6_INTEGRATION_VALIDATION_REPORT.md). The repository snapshot is now tracked on GitHub; this does not imply runtime database verification.

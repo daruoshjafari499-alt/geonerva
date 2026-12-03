@@ -10,7 +10,7 @@
 
 Section 6 is complete for local implementation and controlled synthetic integration testing. Canonical scientific hashing is explicit, deterministic and versioned as `2.0.0`; the backend is authoritative for input and parameter hashes; the Runner independently verifies the same contract; readiness blocks execution when prerequisites are not satisfied; and a controlled workflow test covers the existing domain path from project state through dashboard aggregation.
 
-This result is **not** Runtime Database Verification and is **not** a Production Ready declaration. No Supabase migration, schema change, data change, RPC installation, Git commit, branch, push, pull request, merge or deployment was performed.
+This result is **not** Runtime Database Verification and is **not** a Production Ready declaration. During the Section 6 validation run itself, no Supabase migration, schema change, data change or RPC installation was performed. The implementation was subsequently recorded in the stabilization commit `d9785e822c06250cc99050a735ccd437362ae623`, and the documentation alignment was published separately on `main`; this Git activity does not imply Supabase runtime verification.
 
 ## 2. Section 6A — canonicalization and hashing
 
@@ -183,7 +183,7 @@ A future approved database implementation should define one atomic boundary cove
 - `services/api/app/scientific_analysis/runner.py` — independent hash verification (implemented before this validation run).
 - `services/api/tests/test_sprint5_algorithm_runner.py` and `services/api/tests/test_sprint5_phase_c.py` — formal hash fixtures aligned with v2 policy (implemented before this validation run).
 
-No migration, RPC, Supabase schema/data change, Git operation or deployment was performed.
+No migration, RPC, Supabase schema/data change or deployment was performed. Git publication occurred after this historical validation run: the Sprint 1–5 stabilization commit was pushed first, followed by a separate documentation-alignment commit on `main`. The repository state is therefore no longer “uncommitted,” while all Supabase/runtime limitations in this report remain unchanged.
 
 ## 9. Readiness statement
 

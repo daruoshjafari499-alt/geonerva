@@ -3,6 +3,8 @@
 
 **Status: IMPLEMENTED LOCALLY — RUNTIME DATABASE VERIFICATION PENDING**
 
+**Repository status:** This is the Project Management milestone report. The historical test count remains identifiable below; the current consolidated Sprint 1–5 regression is **301/301 PASS**, and the repository was subsequently committed and pushed to the official GeoNerva `main` branch. No Supabase change was made.
+
 بخش اول Sprint 5 Part 2 به‌صورت افزایشی پیاده‌سازی شد. قابلیت‌های موجود بازنویسی نشدند و Project Management روی جدول‌ها و احراز هویت فعلی پروژه بنا شده است.
 
 ## قابلیت‌های پیاده‌سازی‌شده
@@ -48,10 +50,10 @@ Ran 6 tests
 OK
 ```
 
-### Full Python Regression
+### Full Python Regression at this milestone
 
 ```text
-Ran 276 tests in 0.044s
+Ran 276 tests in 0.044s at the Project Management milestone
 OK
 ```
 
@@ -94,10 +96,10 @@ RPCهای `create_project` و `update_project` هنوز در Supabase اجرا �
 
 ## وضعیت محیط‌های خارج از Sandbox
 
-هیچ Migration، Schema Change یا Data Change در Supabase انجام نشد. هیچ Commit، Push، Branch، Pull Request، Merge یا Deploy در GitHub/محیط‌های خارجی انجام نشد.
+هیچ Migration، Schema Change یا Data Change در Supabase انجام نشد. عبارت تاریخیِ «هیچ Commit یا Push انجام نشد» مربوط به زمان تهیه این گزارش است؛ پس از آن Commit تثبیت Sprint 1–5 و Commit جداگانه مستندات روی `main` ثبت و Push شده‌اند. هیچ Branch، Pull Request، Merge یا Deploy انجام نشده است.
 
 ## نتیجه بخش اول
 
-Project Management از نظر پیاده‌سازی محلی و قراردادهای API/UI آماده ادامه مسیر است، اما تا نصب Migration/RPC و اجرای تست واقعی RLS، وضعیت آن `IMPLEMENTED LOCALLY — RUNTIME DATABASE VERIFICATION PENDING` باقی می‌ماند.
+Project Management از نظر پیاده‌سازی محلی و قراردادهای API/UI آماده ادامه مسیر است، اما تا نصب Migration/RPC و اجرای تست واقعی RLS، وضعیت آن `IMPLEMENTED LOCALLY — RUNTIME DATABASE VERIFICATION PENDING` باقی می‌ماند. برای وضعیت فعلی مجموعه تست‌ها، به regression نهایی **301/301 PASS** در گزارش Section 6 مراجعه شود.
 
 گام بعدی طبق ترتیب Sprint، اتصال و تکمیل Dataset & Data Ingestion است؛ با حفظ Upload → Validation → Mapping → Review → Materialization و بدون بازنویسی موتورهای موجود.

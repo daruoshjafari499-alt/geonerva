@@ -5,6 +5,8 @@
 **Scope:** Local Sandbox only  
 **Status:** `IMPLEMENTED LOCALLY — RUNTIME DATABASE VERIFICATION PENDING`
 
+**Repository status:** This report contains historical Section 3B/3C milestone results. The later consolidated Sprint 1–5 regression is **301/301 PASS**, and the implementation plus documentation was subsequently committed and pushed to the official GeoNerva `main` branch. No Supabase change was made.
+
 ## Foundation implemented locally
 
 - Added project-scoped Laboratory API router at `/api/v1/projects/{project_id}/laboratory`.
@@ -54,7 +56,7 @@ The existing `FollowUpTestRecommendation` contract was located in `scientific_an
 
 - Foundation Laboratory tests: `4/4 PASS`.
 - Section 3B Laboratory-focused tests: `8/8 PASS`.
-- Full Python Regression after Section 3B: `289/289 PASS`.
+- Full Python Regression after Section 3B: `289/289 PASS` at that milestone; the later consolidated regression is `301/301 PASS`.
 - Backend compile/import and route registration: `PASS`.
 - TypeScript validation: `PASS`.
 - Next.js Production Build: `PASS`.
@@ -81,7 +83,7 @@ The existing `FollowUpTestRecommendation` contract was located in `scientific_an
 
 ## Database and GitHub safety
 
-No migration, RPC installation, schema change, data change, Git commit, push, branch, pull request, merge or deploy was performed. Production Supabase remains untouched.
+No migration, RPC installation, schema change or data change was performed. The statement that no Git commit/push occurred was accurate when this historical report was written; afterward the Sprint 1–5 stabilization and documentation alignment were committed and pushed to `main`. Production Supabase remains untouched.
 
 ## Scientific Analysis Interface
 
@@ -111,7 +113,7 @@ History endpoints are read-only and no UPDATE or DELETE shortcut was added. The 
 ### Section 3C validation
 
 - Laboratory-focused tests: `8/8 PASS`.
-- Full Python Regression after Section 3C: `289/289 PASS`.
+- Full Python Regression after Section 3C: `289/289 PASS` at that milestone; the later consolidated regression is `301/301 PASS`.
 - Backend compile/import and required route registration: `PASS`.
 - TypeScript validation: `PASS`.
 - Next.js Production Build: `PASS`.
